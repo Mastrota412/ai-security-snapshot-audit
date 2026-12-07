@@ -1,0 +1,30 @@
+{
+  "system_name": "AI Customer Support Assistant",
+  "version": "1.0",
+  "owner": "YOUR NAME",
+  "model_information": {
+    "type": "Large Language Model (LLM)",
+    "provider": "Third-party hosted API (example)",
+    "model_name": "Example-LLM",
+    "version": "1.0",
+    "use_case": "Answering customer support questions"
+  },
+  "data_sources": [
+    {"name": "Company FAQ Database", "sensitivity": "Low"},
+    {"name": "Product Catalog", "sensitivity": "Low"},
+    {"name": "Customer Questions", "sensitivity": "Medium"}
+  ],
+  "security_controls": [
+    "Input Validation",
+    "Output Monitoring",
+    "Access Control",
+    "Audit Logging"
+  ],
+  "risk_rating": {
+    "overall": "Moderate",
+    "confidentiality": "Medium",
+    "integrity": "Medium",
+    "availability": "Low",
+    "top_threat": "Prompt Injection"
+  }
+}
