@@ -1,0 +1,27 @@
+name: Repository Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f ai_bom.json
+      - name: Validate ai_bom.json
+        run: jq empty ai_bom.json
+      - name: Check README sections
+        run: |
+          for s in "Executive Summary" "System Overview" "Threat Matrix" "Security Controls" "Audit Conclusion" "AI Use Disclosure"; do
+            grep -q "$s" README.md || { echo "Missing: $s"; exit 1; }
+          done
